@@ -6,7 +6,7 @@
   "author": {
     "name": "Filip Vlk",
     "email": "f.vlk@aeqoom.com",
-    "url": "https://github.com/electron-react-boilerplate"
+    "url": "https://github.com/aeqoom/thetable"
   },
   "main": "./dist/main/main.js",
   "scripts": {

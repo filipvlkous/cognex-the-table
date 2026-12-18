@@ -49,6 +49,34 @@
       "noCamera1": "No camera available",
       "noCamera2": "Add a new camera and then click connect.",
       "connecting": "Connecting...."
+    },
+    "groupingMode": {
+      "title": "Code grouping",
+      "position": "Position codes (pattern below)",
+      "sync": "Rows between SYNC codes",
+      "positionHint": "A code matching the position pattern below is a position; the codes to its left belong to it.",
+      "syncHint": "SYNC-1, SYNC-2, … split the scan into rows by source and x: codes between SYNC-1 and SYNC-2 are row 1, between SYNC-2 and SYNC-3 row 2. Codes before SYNC-1 are row 0; codes past the last SYNC are in its row. Each photo is one column: a code like A1-04-01-C in it names its rows by counting, row 0 is A1-04-00-C, row 1 A1-04-01-C. The scan starts with the photo that reads SYNC-1; codes read before it are ignored.",
+      "resetNote": "Changing the mode resets the current scan."
+    },
+    "markerPattern": {
+      "title": "Position code pattern",
+      "apply": "Apply",
+      "reset": "Reset to default",
+      "invalid": "Invalid regex",
+      "hint": "JavaScript regex a code must match to count as a position. Anchor it with ^ and $ so it matches the whole code; matching is case-sensitive. Default: ^[0-9]{7}$ (7 digits). Applying it resets the current scan."
+    },
+    "placeCodePattern": {
+      "title": "Place code pattern",
+      "rowStart": "Row starts at character",
+      "rowLength": "Row length",
+      "firstRow": "Number for row 0",
+      "hint": "JavaScript regex a code must match to be a place code; matching is case-insensitive. A row's number sits in the place code's characters from Row starts at character (counted from 1), Row length long; Number for row 0 is the number row 0 carries. Each row is named by the place code read in its photo that carries the row's number, as read. When the photo didn't read it, the row's number is written into another place code from the photo, every other character kept as read. Default: ^[A-Z]\\d+-\\d{2}-\\d{2}-[A-Z]$, 7, 2, 0: row 2 of a photo with A1-04-01-C is A1-04-02-C. With ^FL\\d{3}([AC])\\d{5}$, 7, 1, 0: row 0 of a photo with FL069C10439 is FL069C00439. Applying it resets the current scan."
+    },
+    "palletPattern": {
+      "title": "Pallet code pattern",
+      "placeholder": "Empty: keep every code",
+      "clear": "Clear",
+      "hint": "JavaScript regex a pallet code must match to be saved; codes that don't match are dropped as they arrive. Position, SYNC and place codes are always kept. Empty keeps every code. Example: ^B[0-9]{9}$ keeps B000016420 and drops 12asd12das. Applying it resets the current scan."
     }
   },
   "home": {
@@ -70,7 +98,13 @@
     "statusHeader": {
       "cameraConnected": "Camera status",
       "ftpConnected": "FTP status",
-      "imageNumber": "Number of images"
+      "imageNumber": "Number of images",
+      "syncCodes": "SYNC codes",
+      "syncLoaded": "Loaded",
+      "syncMissing": "Missing",
+      "syncReady": "Ready",
+      "syncNotReady": "Not ready",
+      "syncNeeded": "Scan SYNC-1 first"
     },
     "modalAdd": {
       "title": "Add new item",
@@ -92,14 +126,25 @@
       "send": "Send data",
       "lastPhoto": "To last Photo",
       "takePhoto": "Take Photo",
+      "stop": "Stop",
       "loading": "Loading...",
       "successTitle": "Data sent successfully!",
-      "successSubtitle": "The data has been submitted and recorded."
+      "successSubtitle": "The data has been submitted and recorded.",
+      "row": "Row {{row}}",
+      "waitingForSync": "Waiting for SYNC-1…",
+      "exportCsv": "Export CSV"
+    },
+    "receivedData": {
+      "title": "Received data",
+      "empty": "Nothing received yet",
+      "invalid": "Not valid JSON"
     },
     "bottomPanel": {
       "connected": "Connect Camera",
       "disconnected": "Disconnect Camera",
-      "settings": "Settings"
+      "settings": "Settings",
+      "reset": "Reset scan",
+      "receivedData": "Received data"
     },
     "createBox": {
       "title": "Create box",
@@ -120,6 +165,51 @@
     "errorModal": {
       "title": "Error sending data",
       "close": "Close"
+    },
+    "importPlan": {
+      "import": "Import file",
+      "replace": "Import another file",
+      "clear": "Remove imported file",
+      "positions": "positions",
+      "pallets": "pallets",
+      "validate": "Validate scan",
+      "imported": "Imported {{positions}} positions / {{pallets}} pallets",
+      "warnings": "{{count}} rows skipped: {{first}}",
+      "importFailed": "Import failed",
+      "nothingToValidate": "Nothing to validate yet",
+      "lastOk": "Last check: matches",
+      "lastNok": "Last check: {{count}} differences",
+      "formatHint": "Format: one row per pallet — position;pallet"
+    },
+    "validation": {
+      "matches": "Scan matches the imported file",
+      "differs": "Scan differs from the imported file",
+      "expected": "Expected",
+      "scanned": "Scanned",
+      "matched": "Matched",
+      "missing": "Missing",
+      "extra": "Extra",
+      "positionsOk": "positions OK",
+      "foundAt": "scanned at {{position}}",
+      "expectedAt": "expected at {{position}}",
+      "notScannedAtAll": "not scanned",
+      "notInFile": "not in file",
+      "unassigned": "Scanned without a position",
+      "close": "Close",
+      "searchPlaceholder": "Search position or pallet code",
+      "clearSearch": "Clear search",
+      "perPage": "{{count}} / page",
+      "matchingPositions": "{{count}} matching",
+      "noMatches": "Nothing matches this search",
+      "andMore": "+{{count}} more",
+      "pageOf": "Page {{page}} of {{pages}}",
+      "showingRange": "showing {{from}}-{{to}} of {{total}}",
+      "status": {
+        "ok": "OK",
+        "mismatch": "Mismatch",
+        "notScanned": "Not scanned",
+        "unexpected": "Not in file"
+      }
     }
   },
   "analytics": {

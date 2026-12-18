@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import logo from '../../../../../assets/logo.png';
 import useTcpStore from '../../../useTcpStore';
+import SyncStatus from './SyncStatus';
 
 export default function StatusHeader() {
   const { t } = useTranslation();
@@ -35,13 +36,7 @@ export default function StatusHeader() {
           className={`status-dot ${store.ftpConnected ? 'active' : 'inactive'}`}
         />
       </div>
-      {/* Total Photos */}
-      <div className="stats-container p-3 rounded-md bg-green-50 border-l-4 border-green-500">
-        <p className="text-sm font-medium text-gray-700">
-          {t('home.statusHeader.imageNumber')}
-        </p>
-        <p className="text-lg font-bold">{store.totalPhotos}</p>
-      </div>
+      <SyncStatus />
     </>
   );
 }

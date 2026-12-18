@@ -49,6 +49,34 @@
       "noCamera1": "Žádná kamera není k dispozici.",
       "noCamera2": "Přidejte novou kameru a následně klikněte připojit se.",
       "connecting": "Připojování...."
+    },
+    "groupingMode": {
+      "title": "Seskupování kódů",
+      "position": "Kódy pozic (podle vzoru níže)",
+      "sync": "Řady mezi kódy SYNC",
+      "positionHint": "Kód odpovídající vzoru pozice níže je pozice; kódy vlevo od něj k ní patří.",
+      "syncHint": "SYNC-1, SYNC-2, … rozdělí sken do řad podle zdroje a x: kódy mezi SYNC-1 a SYNC-2 jsou řada 1, mezi SYNC-2 a SYNC-3 řada 2. Kódy před SYNC-1 jsou řada 0, kódy za posledním SYNC patří do jeho řady. Každá fotka je jeden sloupec: kód jako A1-04-01-C v ní pojmenuje řady počítáním, řada 0 je A1-04-00-C, řada 1 A1-04-01-C. Sken začíná fotkou, která přečte SYNC-1; kódy přečtené před ní se ignorují.",
+      "resetNote": "Změna režimu resetuje aktuální sken."
+    },
+    "markerPattern": {
+      "title": "Vzor kódu pozice",
+      "apply": "Použít",
+      "reset": "Obnovit výchozí",
+      "invalid": "Neplatný regulární výraz",
+      "hint": "Regulární výraz (JavaScript), kterému musí kód odpovídat, aby byl pozicí. Ukotvěte jej pomocí ^ a $, aby odpovídal celému kódu; rozlišují se velká a malá písmena. Výchozí: ^[0-9]{7}$ (7 číslic). Použití vzoru resetuje aktuální sken."
+    },
+    "placeCodePattern": {
+      "title": "Vzor kódu místa",
+      "rowStart": "Řada začíná na znaku",
+      "rowLength": "Délka řady",
+      "firstRow": "Číslo pro řadu 0",
+      "hint": "Regulární výraz (JavaScript), kterému musí kód odpovídat, aby byl kódem místa; nerozlišují se velká a malá písmena. Číslo řady je ve znacích kódu místa od pole Řada začíná na znaku (počítáno od 1), v délce pole Délka řady; Číslo pro řadu 0 je číslo, které nese řada 0. Každá řada se pojmenuje kódem místa přečteným v její fotce, který nese číslo řady, tak, jak byl přečten. Když ho fotka nepřečetla, číslo řady se zapíše do jiného kódu místa z fotky a ostatní znaky zůstanou, jak byly přečteny. Výchozí: ^[A-Z]\\d+-\\d{2}-\\d{2}-[A-Z]$, 7, 2, 0: řada 2 fotky s A1-04-01-C je A1-04-02-C. S ^FL\\d{3}([AC])\\d{5}$, 7, 1, 0: řada 0 fotky s FL069C10439 je FL069C00439. Použití vzoru resetuje aktuální sken."
+    },
+    "palletPattern": {
+      "title": "Vzor kódu palety",
+      "placeholder": "Prázdné: ukládat všechny kódy",
+      "clear": "Vymazat",
+      "hint": "Regulární výraz (JavaScript), kterému musí kód palety odpovídat, aby se uložil; neodpovídající kódy se při příjmu zahodí. Kódy pozic, SYNC a míst se ukládají vždy. Prázdný vzor ukládá všechny kódy. Příklad: ^B[0-9]{9}$ uloží B000016420 a zahodí 12asd12das. Použití vzoru resetuje aktuální sken."
     }
   },
   "home": {
@@ -70,7 +98,13 @@
     "statusHeader": {
       "cameraConnected": "Status kamery",
       "ftpConnected": "Status FTP",
-      "imageNumber": "Počet obrázků"
+      "imageNumber": "Počet obrázků",
+      "syncCodes": "Kódy SYNC",
+      "syncLoaded": "Načteno",
+      "syncMissing": "Chybí",
+      "syncReady": "Připraveno",
+      "syncNotReady": "Nepřipraveno",
+      "syncNeeded": "Nejdřív naskenujte SYNC-1"
     },
     "modalAdd": {
       "title": "Přidat obsah",
@@ -93,14 +127,25 @@
       "send": "Odeslat data",
       "lastPhoto": "Na poslední fotografii",
       "takePhoto": "Pořídit fotografii",
+      "stop": "Zastavit",
       "loading": "Načítání...",
       "successTitle": "Data úspěšně odeslána!",
-      "successSubtitle": "Data byla úspěšně odeslána a zaznamenána."
+      "successSubtitle": "Data byla úspěšně odeslána a zaznamenána.",
+      "row": "Řada {{row}}",
+      "waitingForSync": "Čekám na SYNC-1…",
+      "exportCsv": "Exportovat CSV"
+    },
+    "receivedData": {
+      "title": "Přijatá data",
+      "empty": "Zatím nic nepřišlo",
+      "invalid": "Neplatný JSON"
     },
     "bottomPanel": {
       "connected": "Připojit se",
       "disconnected": "Odpojit se",
-      "settings": "Nastavení"
+      "settings": "Nastavení",
+      "reset": "Resetovat sken",
+      "receivedData": "Přijatá data"
     },
     "createBox": {
       "title": "Vytvořit box",
@@ -121,6 +166,51 @@
     "errorModal": {
       "title": "Chyba při odesílání dat",
       "close": "Zavřít"
+    },
+    "importPlan": {
+      "import": "Importovat soubor",
+      "replace": "Importovat jiný soubor",
+      "clear": "Odebrat importovaný soubor",
+      "positions": "pozic",
+      "pallets": "palet",
+      "validate": "Zkontrolovat sken",
+      "imported": "Importováno {{positions}} pozic / {{pallets}} palet",
+      "warnings": "Přeskočeno {{count}} řádků: {{first}}",
+      "importFailed": "Import se nezdařil",
+      "nothingToValidate": "Zatím není co kontrolovat",
+      "lastOk": "Poslední kontrola: souhlasí",
+      "lastNok": "Poslední kontrola: {{count}} rozdílů",
+      "formatHint": "Formát: jeden řádek na paletu — pozice;paleta"
+    },
+    "validation": {
+      "matches": "Sken souhlasí s importovaným souborem",
+      "differs": "Sken se liší od importovaného souboru",
+      "expected": "Očekáváno",
+      "scanned": "Naskenováno",
+      "matched": "Souhlasí",
+      "missing": "Chybí",
+      "extra": "Navíc",
+      "positionsOk": "pozic v pořádku",
+      "foundAt": "naskenováno na {{position}}",
+      "expectedAt": "očekáváno na {{position}}",
+      "notScannedAtAll": "nenaskenováno",
+      "notInFile": "není v souboru",
+      "unassigned": "Naskenováno bez pozice",
+      "close": "Zavřít",
+      "searchPlaceholder": "Hledat pozici nebo kód palety",
+      "clearSearch": "Zrušit hledání",
+      "perPage": "{{count}} / stránku",
+      "matchingPositions": "{{count}} odpovídá",
+      "noMatches": "Hledání nic nenašlo",
+      "andMore": "+{{count}} dalších",
+      "pageOf": "Stránka {{page}} z {{pages}}",
+      "showingRange": "zobrazeno {{from}}-{{to}} z {{total}}",
+      "status": {
+        "ok": "OK",
+        "mismatch": "Nesouhlasí",
+        "notScanned": "Nenaskenováno",
+        "unexpected": "Není v souboru"
+      }
     }
   },
   "analytics": {

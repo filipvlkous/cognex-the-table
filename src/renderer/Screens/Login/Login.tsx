@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { Settings } from 'lucide-react';
 import useTcpStore from '../../useTcpStore';
+import SettingsPasswordModal from '../../components/SettingsPasswordModal';
 
 interface LoginProps {
   onLoginSuccess: (token: string) => void;
@@ -45,9 +48,11 @@ function parseQR(raw: string): { id: number; hashedId: string } | null {
 export default function Login({ onLoginSuccess }: LoginProps) {
   const store = useTcpStore();
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -66,9 +71,11 @@ export default function Login({ onLoginSuccess }: LoginProps) {
 
     setLoading(true);
     try {
+      const stationKey = localStorage.getItem('stationKey') ?? '';
       const { token } = await window.authAPI.login({
         id: parsed.id,
         hashedId: parsed.hashedId,
+        stationKey,
       });
 
       onLoginSuccess(token);
@@ -107,7 +114,26 @@ export default function Login({ onLoginSuccess }: LoginProps) {
         </form>
 
         {error && <p style={styles.error}>{error}</p>}
+
+        <button
+          type="button"
+          onClick={() => setShowPasswordModal(true)}
+          style={styles.settingsButton}
+        >
+          <Settings size={14} />
+          <span>{t('home.bottomPanel.settings')}</span>
+        </button>
       </div>
+
+      {showPasswordModal && (
+        <SettingsPasswordModal
+          onSuccess={() => {
+            setShowPasswordModal(false);
+            navigate('/settings');
+          }}
+          onClose={() => setShowPasswordModal(false)}
+        />
+      )}
     </div>
   );
 }
@@ -166,5 +192,20 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#f87171',
     fontSize: '14px',
     marginTop: '16px',
+  },
+  settingsButton: {
+    marginTop: '24px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '6px',
+    background: 'none',
+    border: 'none',
+    color: '#64748b',
+    fontSize: '13px',
+    cursor: 'pointer',
+    padding: '6px 12px',
+    borderRadius: '6px',
+    width: '100%',
   },
 };

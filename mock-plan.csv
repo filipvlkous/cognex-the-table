@@ -1,0 +1,19 @@
+position;pallet
+# Mock import plan - one row per pallet, position repeats per pallet.
+# Positions are 7 digits (MARKER_REGEX in utils/codeGroups.ts); pallet codes
+# must never be exactly 7 digits or the scanner reads them as a position.
+# 5 positions / 14 pallets. Pairs with utils/mockScanData.ts.
+1234567;L0000000J99B
+1234567;10021614033922
+1234567;9003190079
+1234568;L0000000KSFO
+1234568;10021614033923
+1234569;L0000000KSFP
+1234569;9003190080
+1234569;10021614033924
+1234569;L0000000KSFQ
+1234570;L0000000KSFR
+1234570;9003190081
+1234571;L0000000KSFS
+1234571;10021614033925
+1234571;9003190082

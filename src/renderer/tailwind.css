@@ -1,0 +1,10 @@
+/*
+ * Source for src/renderer/App.css (the file the app actually imports).
+ * App.css is generated output — edit this file, then run `npm run build:css`.
+ *
+ * Automatic source detection is off so the scan is deterministic and never
+ * walks node_modules or the generated CSS itself.
+ */
+@import 'tailwindcss' source(none);
+
+@source './**/*.{ts,tsx}';
